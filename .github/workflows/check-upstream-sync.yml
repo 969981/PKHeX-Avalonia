@@ -69,6 +69,8 @@ jobs:
             exit 0
           fi
           
+          # Ensure the label exists in forked repositories before querying or creating issues.
+          gh label create sync --color 0366d6 --description 'Upstream synchronization' --force
           # Check if there's already an open sync issue
           EXISTING_ISSUE=$(gh issue list --label "sync" --state open --json number,title --jq '.[0].number // empty')
           if [ -n "$EXISTING_ISSUE" ]; then
