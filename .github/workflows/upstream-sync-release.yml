@@ -33,6 +33,7 @@ jobs:
           ref: main
           fetch-depth: 0
           fetch-tags: false
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN || github.token }}
       - name: Sync upstream main
         shell: bash
         run: |
